@@ -24,7 +24,7 @@ class OrderService:
 
     def checkout(self, customer, cart):
        
-        #  Validate cart 
+        #  validate cart 
         if not cart.items:
             print("\n[Error] Your shopping cart is empty.")
             return None
