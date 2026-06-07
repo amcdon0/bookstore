@@ -1,0 +1,8 @@
+[
+    {
+        "order_id": 1,
+        "customer_id": 1,
+        "total": 34.98,
+        "status": "Pending"
+    }
+]
