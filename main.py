@@ -1,22 +1,28 @@
 from services.catalogue_service import CatalogueService
 from services.customer_service import CustomerService
 from services.order_service import OrderService
+from services.customer_service import CustomerService
+current_user = None
 
 
 def login():
-    """
-    Placeholder for Person 2.
-    Replace with AuthenticationService later.
-    """
-    print("\nLogin module not implemented yet")
-
+    global current_user
+    service = CustomerService()
+    current_user = service.login_customer()
 
 def register():
-    """
-    Placeholder for Person 2.
-    Replace with CustomerService registration later.
-    """
-    print("\nRegistration module not implemented yet")
+    global current_user
+    service = CustomerService()
+    current_user = service.register_customer()
+
+def view_profile():
+    service = CustomerService()
+    service.view_profile(current_user)
+
+def edit_profile():
+    global current_user
+    service = CustomerService()
+    current_user = service.edit_profile(current_user)
 
 
 def display_books():
@@ -112,6 +118,8 @@ def main():
         print("5. View Customers")
         print("6. View Orders")
         print("7. Exit")
+        print("8. View Profile")
+        print("9. Edit Profile")
 
         choice = input("\nSelect option: ")
 
@@ -136,6 +144,11 @@ def main():
         elif choice == "7":
             print("Goodbye")
             break
+
+        elif choice == "8":
+            view_profile()
+        elif choice == "9":
+            edit_profile()
 
         else:
             print("Invalid option")

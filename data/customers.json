@@ -3,6 +3,14 @@
         "customer_id": 1,
         "name": "John Smith",
         "email": "john@example.com",
-        "address": "123 Main Street"
+        "password": "password123",
+        "address": "123 New Street"
+    },
+    {
+        "customer_id": "7d708396",
+        "name": "Jane Doe",
+        "email": "jane@example.com",
+        "password": "password321",
+        "address": "321 Main Street"
     }
 ]

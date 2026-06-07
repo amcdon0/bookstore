@@ -48,3 +48,11 @@ class CustomerRepository:
                 return customer
 
         return None
+    
+    def update_customer(self, updated_customer):
+        customers = load_json(self.filename)
+        for i, c in enumerate(customers):
+            if c["customer_id"] == updated_customer.customer_id:
+                customers[i] = updated_customer.to_dict()
+                break
+        save_json(self.filename, customers)
